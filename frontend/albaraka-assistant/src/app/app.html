@@ -1,0 +1,35 @@
+<main class="page">
+  <section class="header-box">
+    <h1 class="header-title">alBaraka Bank</h1>
+    <p class="header-subtitle">Assistant de Sante Financiere - MVP Chatbot</p>
+  </section>
+
+  <section class="actions">
+    <button type="button" (click)="onBudgetAnalysisClick()">Analyse de Budget</button>
+    <button type="button" (click)="onBalanceAlertClick()">Alerte de Solde</button>
+    <button type="button" (click)="onRoundUpClick()">Round-up Epargne</button>
+  </section>
+
+  <section class="composer">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      (keyup.enter)="onSendMessage()"
+      placeholder="Ex: Analyse mon budget restaurants"
+      [disabled]="isLoading"
+    />
+    <button type="button" (click)="onSendMessage()" [disabled]="isLoading">
+      {{ isLoading ? 'Traitement...' : 'Envoyer' }}
+    </button>
+  </section>
+
+  <section class="chat-container">
+    <article
+      class="bubble"
+      *ngFor="let message of messages"
+      [ngClass]="message.role === 'bot' ? 'bot-bubble' : 'user-bubble'"
+    >
+      {{ message.content }}
+    </article>
+  </section>
+</main>
